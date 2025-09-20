@@ -1,26 +1,60 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Controller, Get, Post, Body, UseGuards, Req } from '@nestjs/common';
 import { SellersService } from './sellers.service';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
-// MVP note: we don't attach real auth; using a fixed userId for demo
-const DEMO_USER_ID = '000000000000000000000000';
-
-@Controller('api/sellers/me')
+@Controller('sellers')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class SellersController {
-  constructor(private readonly sellers: SellersService) {}
+  constructor(private readonly sellersService: SellersService) {}
+
+  @Get('me')
+  @Roles('seller')
+  async getProfile(@Req() req: any) {
+    return await this.sellersService.getProfile(req.user.sub);
+  }
+
+  @Post('me')
+  @Roles('seller')
+  async updateProfile(@Req() req: any, @Body() body: { phone: string }) {
+    return await this.sellersService.updateProfile(req.user.sub, body.phone);
+  }
+
+  @Post('me/availability')
+  @Roles('seller')
+  async setAvailability(@Req() req: any, @Body() body: { availability: string }) {
+    return await this.sellersService.setAvailability(req.user.sub, body.availability);
+  }
 
   @Get()
-  me() {
-    return this.sellers.getByUserId(DEMO_USER_ID);
+  @Roles('admin')
+  async getAllSellers() {
+    return await this.sellersService.getAllSellers();
   }
 
-  @Post()
-  updateProfile(@Body() body: { phone: string }) {
-    return this.sellers.upsertProfile(DEMO_USER_ID, body.phone);
+  @Post('create')
+  @Roles('admin')
+  async createSeller(@Body() body: { email: string; password: string; phone: string }) {
+    return await this.sellersService.createSeller(body.email, body.password, body.phone);
   }
 
-  @Post('availability')
-  setAvailability(@Body() body: { availability: 'available' | 'busy' | 'offline' }) {
-    return this.sellers.setAvailability(DEMO_USER_ID, body.availability);
+  @Get('available')
+  @Roles('admin')
+  async getAvailableSellers() {
+    return await this.sellersService.getAvailableSellers();
+  }
+
+  @Get('stats/:id')
+  @Roles('admin')
+  async getSellerStats(@Req() req: any) {
+    return await this.sellersService.getSellerStats(req.params.id);
+  }
+
+  @Get('stats')
+  @Roles('admin')
+  async getAllSellerStats() {
+    return await this.sellersService.getAllSellerStats();
   }
 }
 

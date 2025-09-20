@@ -16,6 +16,9 @@ export class Seller {
   @Prop({ type: String, enum: ['available', 'busy', 'offline'], default: 'offline' })
   availability!: SellerAvailability;
 
+  @Prop({ type: Date, default: null })
+  lastCallAt!: Date | null;
+
   @Prop({ type: Types.ObjectId, ref: 'CallLog', default: null })
   activeCallId!: Types.ObjectId | null;
 }

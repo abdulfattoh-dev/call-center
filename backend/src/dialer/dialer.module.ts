@@ -1,22 +1,25 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Campaign, CampaignSchema, Lead, LeadSchema, CallLog, CallLogSchema } from '../schemas';
-import { DialerService } from './dialer.service';
 import { DialerController } from './dialer.controller';
-import { TwilioModule } from '../twilio/twilio.module';
+import { DialerService } from './dialer.service';
+import { Campaign, CampaignSchema } from '../schemas';
+import { Lead, LeadSchema } from '../schemas';
+import { CallLog, CallLogSchema } from '../schemas';
+import { SipModule } from '../spunika/spunika.module';
+import { SellersModule } from '../sellers/sellers.module';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
       { name: Campaign.name, schema: CampaignSchema },
       { name: Lead.name, schema: LeadSchema },
-      { name: CallLog.name, schema: CallLogSchema },
-      
+      { name: CallLog.name, schema: CallLogSchema }
     ]),
-    TwilioModule,
+    SipModule,
+    SellersModule
   ],
   controllers: [DialerController],
   providers: [DialerService],
-  exports: [MongooseModule, DialerService],
+  exports: [DialerService],
 })
 export class DialerModule {}

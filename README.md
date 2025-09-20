@@ -1,247 +1,299 @@
-# IBRATF Dialer - AI Agent Call Management System
+# 🚀 IBRATF AI Dialer System
 
-A comprehensive call management system built with NestJS backend and React frontend, featuring automated dialing, lead management, and seller availability tracking.
+IBRATF AI Dialer - bu avtomatik qo'ng'iroq tizimi bo'lib, AI Agent leadlarga qo'ng'iroq qiladi va javob berilganda sotuvchiga uzatadi.
 
-## 🚀 Features
+## 🎯 Asosiy Funksiyalar
 
-- **User Authentication**: Admin and Seller role-based access
-- **Lead Management**: CSV import, status tracking, and campaign management
-- **Automated Dialing**: AI-powered call distribution system
-- **Real-time Monitoring**: Live campaign status and call logs
-- **Seller Dashboard**: Availability management and profile settings
-- **Admin Dashboard**: Comprehensive overview and campaign control
-- **WebSocket Support**: Real-time updates and notifications
+- **🤖 Avtomatik Qo'ng'iroq**: AI Agent leadlarga avtomatik qo'ng'iroq qiladi
+- **🔄 Qo'ng'iroq Uzatish**: Javob berilganda sotuvchiga avtomatik uzatish
+- **⏱️ Timeout Boshqaruvi**: 30 soniya javob bo'lmasa keyingi leadga o'tish
+- **📊 Real Vaqtda Monitoring**: Jon kampaniya holati va statistikasi
+- **👥 Rol Asosida Kirish**: Admin va Seller rollari
+- **📁 CSV Import**: Telefon raqamlari bilan lead yuklash
+- **🔐 Xavfsizlik**: JWT autentifikatsiya va rol asosida boshqaruv
 
-## 🏗️ Architecture
+## 🏗️ Arxitektura
 
-- **Backend**: NestJS with MongoDB, JWT authentication, WebSocket support
-- **Frontend**: React with TypeScript, Tailwind CSS, Vite
-- **Database**: MongoDB with Mongoose ODM
-- **Real-time**: Socket.io for WebSocket connections
-- **External APIs**: Twilio integration for voice calls
+```
+IBRATF/
+├── backend/                 # NestJS Backend
+│   ├── src/
+│   │   ├── auth/           # JWT Autentifikatsiya
+│   │   ├── dialer/         # Qo'ng'iroq boshqaruvi
+│   │   ├── leads/          # Lead boshqaruvi
+│   │   ├── logs/           # Qo'ng'iroq loglari
+│   │   ├── sellers/        # Seller boshqaruvi
+│   │   ├── sip/            # SIP integratsiyasi
+│   │   └── ws/             # WebSocket gateway
+│   └── package.json
+├── frontend/               # React Frontend
+│   ├── src/
+│   │   ├── components/     # UI komponentlar
+│   │   ├── contexts/       # Auth konteksti
+│   │   ├── pages/          # Admin/Seller dashboard
+│   │   └── App.tsx
+│   └── package.json
+└── README.md
+```
 
-## 📋 Prerequisites
+## 🛠️ Texnologiyalar
 
-- Node.js 18+ 
-- MongoDB 5+
-- npm or yarn
-- Git
+### Backend
+- **NestJS** - Node.js framework
+- **MongoDB** - Ma'lumotlar bazasi
+- **Mongoose** - ODM
+- **JWT** - Autentifikatsiya
+- **SIP** - Qo'ng'iroq protokoli
+- **Socket.io** - Real vaqtda aloqa
 
-## 🛠️ Installation
+### Frontend
+- **React 19** - UI framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Axios** - HTTP client
+- **React Router** - Navigation
 
-### 1. Clone the repository
+## 🚀 O'rnatish
+
+### Talablar
+- Node.js 18+
+- MongoDB
+- SIP Server (Asterisk/FreeSWITCH)
+
+### 1. Repository'ni klonlash
 ```bash
 git clone <repository-url>
 cd IBRATF
 ```
 
-### 2. Backend Setup
+### 2. Dependencies o'rnatish
 ```bash
-cd backend
 npm install
-cp env.example .env
-# Edit .env with your configuration
-npm run build
 ```
 
-### 3. Frontend Setup
+### 3. Environment sozlash
 ```bash
-cd frontend
-npm install
-cp env.example .env
-# Edit .env with your configuration
-npm run build
+# Backend
+cp backend/env.example backend/.env
+
+# Frontend
+cp frontend/env.example frontend/.env
 ```
 
-## ⚙️ Configuration
-
-### Backend Environment Variables (.env)
-```env
-# Database Configuration
-MONGO_URI=mongodb://localhost:27017/ibratf
-
-# JWT Configuration
-JWT_SECRET=your-super-secret-jwt-key-here
-JWT_EXPIRES_IN=24h
-
-# Server Configuration
-PORT=3000
-
-# Twilio Configuration (if using Twilio)
-TWILIO_ACCOUNT_SID=your_twilio_account_sid
-TWILIO_AUTH_TOKEN=your_twilio_auth_token
-TWILIO_PHONE_NUMBER=your_twilio_phone_number
-
-# Redis Configuration (if using Redis)
-REDIS_URL=redis://localhost:6379
-```
-
-### Frontend Environment Variables (.env)
-```env
-# API Configuration
-VITE_API_BASE_URL=http://localhost:3000/
-```
-
-## 🚀 Running the Application
-
-### Development Mode
-
-#### Backend
+### 4. Ma'lumotlar bazasini sozlash
 ```bash
+# MongoDB ishga tushirish
+mongod
+
+# Demo ma'lumotlarni yuklash
 cd backend
-npm run start:dev
+npm run seed
 ```
 
-#### Frontend
+### 5. SIP Server sozlash
+SIP server'ingizni sozlash va `backend/.env` faylida quyidagilarni yangilang:
+```env
+SIP_SERVER_URL=http://your-sip-server:8088
+SIP_USERNAME=your-username
+SIP_PASSWORD=your-password
+SIP_FROM_NUMBER=+998901234567
+```
+
+### 6. Tizimni ishga tushirish
 ```bash
-cd frontend
-npm run dev
+# Backend
+cd backend && npm run start:dev
+
+# Frontend (yangi terminal)
+cd frontend && npm run dev
 ```
 
-### Production Mode
+## 📱 Foydalanish
 
-#### Backend
+### Demo Hisoblar
+- **Admin**: admin@example.com / admin123
+- **Seller**: seller@example.com / seller123
+
+### Admin Dashboard
+1. **Kirish**: admin@example.com bilan tizimga kirish
+2. **Lead Yuklash**: CSV fayl bilan telefon raqamlarini yuklash
+3. **Monitoring**: Lead va qo'ng'iroq statistikalarini kuzatish
+
+### Seller Dashboard
+1. **Kirish**: seller@example.com bilan tizimga kirish
+2. **Profil Sozlash**: Telefon raqamini va mavjudlikni o'rnatish
+3. **Kampaniya Boshqaruvi**: Start/Stop kampaniyalar
+4. **Qo'ng'iroq Qabul Qilish**: Uzatilgan qo'ng'iroqlarni qabul qilish
+
+## 🔧 SIP Integratsiyasi
+
+### Qo'ng'iroq Jarayoni
+1. **Qo'ng'iroq Boshlash**: `POST /api/sip/call/initiate`
+2. **Javob Berilganda**: `POST /api/sip/webhook/answer`
+3. **Qo'ng'iroq Uzatish**: `POST /api/sip/call/transfer`
+4. **Qo'ng'iroq Uzish**: `POST /api/sip/call/hangup`
+
+### Webhook Endpoint'lar
+- **Answer Webhook**: `/api/sip/webhook/answer`
+- **Status Webhook**: `/api/sip/webhook/status`
+
+## 🔐 Xavfsizlik
+
+### Autentifikatsiya
+- JWT token asosida autentifikatsiya
+- Token muddati: 24 soat
+- Secure cookie'lar
+
+### Avtorizatsiya
+- **Admin**: Lead boshqaruvi, CSV import, monitoring
+- **Seller**: Kampaniya boshqaruvi, mavjudlik boshqaruvi
+
+### API Xavfsizligi
+- CORS sozlash
+- Rate limiting
+- Input validation
+- SQL injection himoyasi
+
+## 📊 API Endpoint'lar
+
+### Auth
+- `POST /api/auth/register` - Ro'yxatdan o'tish
+- `POST /api/auth/login` - Kirish
+- `GET /api/auth/me` - Joriy foydalanuvchi
+
+### Leads
+- `POST /api/leads/import` - CSV import (Admin)
+- `GET /api/leads` - Lead ro'yxati
+- `GET /api/leads/stats` - Statistikalar
+- `DELETE /api/leads/:id` - Lead o'chirish (Admin)
+
+### Sellers
+- `GET /api/sellers/me` - Profil (Seller)
+- `POST /api/sellers/me` - Profil yangilash (Seller)
+- `POST /api/sellers/me/availability` - Mavjudlik (Seller)
+
+### Dialer
+- `POST /api/dialer/start/:campaignId` - Kampaniya boshlash (Seller)
+- `POST /api/dialer/stop/:campaignId` - Kampaniya to'xtatish (Seller)
+- `GET /api/dialer/status/:campaignId` - Kampaniya holati
+- `GET /api/dialer/active-calls` - Faol qo'ng'iroqlar
+
+### SIP
+- `POST /api/sip/call/initiate` - Qo'ng'iroq boshlash
+- `POST /api/sip/call/transfer` - Qo'ng'iroq uzatish
+- `POST /api/sip/call/hangup` - Qo'ng'iroq uzish
+- `GET /api/sip/status` - SIP holati
+
+### Logs
+- `GET /api/logs` - Qo'ng'iroq loglari
+- `GET /api/logs/stats` - Log statistikalar
+
+## 🐳 Docker
+
+### Docker Compose
 ```bash
-cd backend
-npm run build
-npm run start:prod
+docker-compose up -d
 ```
 
-#### Frontend
+### Individual Container'lar
 ```bash
-cd frontend
-npm run build
-npm run preview
-```
+# Backend
+docker build -t ibratf-backend ./backend
+docker run -p 3000:3000 ibratf-backend
 
-## 📱 Usage
-
-### Demo Accounts
-- **Admin**: admin@example.com (any password)
-- **Seller**: seller@example.com (any password)
-
-### Features
-1. **Login**: Access the system with demo credentials
-2. **Admin Dashboard**: 
-   - Import leads via CSV
-   - Monitor campaign status
-   - View call logs and statistics
-   - Start/stop campaigns
-3. **Seller Dashboard**:
-   - Set availability status
-   - Configure phone number
-   - Receive transferred calls
-
-## 🔧 Development
-
-### Backend Structure
-```
-backend/
-├── src/
-│   ├── auth/           # Authentication & authorization
-│   ├── users/          # User management
-│   ├── sellers/        # Seller profiles & availability
-│   ├── leads/          # Lead management & CSV import
-│   ├── dialer/         # Campaign & call management
-│   ├── logs/           # Call logging & monitoring
-│   ├── twilio/         # Twilio integration
-│   ├── ws/             # WebSocket gateway
-│   └── schemas/        # MongoDB schemas
-```
-
-### Frontend Structure
-```
-frontend/
-├── src/
-│   ├── pages/          # Page components
-│   ├── components/     # Reusable components
-│   ├── assets/         # Static assets
-│   └── styles/         # CSS & styling
+# Frontend
+docker build -t ibratf-frontend ./frontend
+docker run -p 5173:5173 ibratf-frontend
 ```
 
 ## 🧪 Testing
 
-### Backend Tests
+### Backend Test
 ```bash
 cd backend
 npm run test
 npm run test:e2e
 ```
 
-### Frontend Tests
+### Frontend Test
 ```bash
 cd frontend
 npm run test
 ```
 
-## 📦 Build & Deploy
-
-### Backend
+### Manual Test
 ```bash
-cd backend
-npm run build
+# Backend holatini tekshirish
+curl http://localhost:3000/api/sip/status
+
+# Autentifikatsiyani tekshirish
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.com","password":"admin123"}'
 ```
 
-### Frontend
+## 🔍 Troubleshooting
+
+### Backend ishga tushmayapti
 ```bash
-cd frontend
-npm run build
+# Port bandligini tekshirish
+lsof -i :3000
+
+# Process'ni to'xtatish
+pkill -f "npm run start:dev"
+
+# Qayta ishga tushirish
+cd backend && npm run start:dev
 ```
 
-## 🔒 Security Features
+### MongoDB bog'lanish muammosi
+```bash
+# MongoDB holatini tekshirish
+mongo --eval "db.runCommand('ping')"
 
-- JWT-based authentication
-- Role-based access control
-- Input validation and sanitization
-- Secure password hashing with bcrypt
-- CORS configuration
-- Environment variable protection
+# Connection string'ni tekshirish
+echo $MONGO_URI
+```
 
-## 🌐 API Endpoints
+### SIP integratsiya muammosi
+```bash
+# SIP server holatini tekshirish
+curl http://your-sip-server:8088/status
 
-### Authentication
-- `POST /api/auth/login` - User login
-- `POST /api/auth/register` - User registration
+# Environment o'zgaruvchilarni tekshirish
+cat backend/.env | grep SIP
+```
 
-### Leads
-- `GET /api/leads` - List leads
-- `POST /api/leads/import` - Import CSV
+## 📈 Rivojlantirish
 
-### Campaigns
-- `POST /api/dialer/start/:id` - Start campaign
-- `POST /api/dialer/stop/:id` - Stop campaign
+### Yangi Feature Qo'shish
+1. Backend'da service va controller yaratish
+2. Frontend'da component va page yaratish
+3. API endpoint'larini qo'shish
+4. Test yozish
 
-### Sellers
-- `GET /api/sellers/me` - Get seller profile
-- `POST /api/sellers/me` - Update profile
-- `POST /api/sellers/me/availability` - Set availability
+### Deployment
+1. Environment sozlash
+2. Build qilish: `npm run build`
+3. Production server'ga joylashtirish
+4. Monitoring sozlash
 
-### Logs
-- `GET /api/logs` - Get call logs
+## 🤝 Hissa Qo'shish
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+1. Fork qilish
+2. Feature branch yaratish
+3. O'zgarishlarni commit qilish
+4. Pull request yaratish
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+MIT License
 
-## 🆘 Support
+## 📞 Aloqa
 
-For support and questions, please open an issue in the repository.
+- **Email**: support@ibratf.com
+- **Telegram**: @ibratf_support
 
-## 🔄 Changelog
+---
 
-### v1.0.0
-- Initial release
-- Basic authentication system
-- Lead management
-- Campaign dialing
-- Seller dashboard
-- Admin dashboard
-- Real-time updates
+**IBRATF AI Dialer** - Avtomatik qo'ng'iroq tizimi 🚀

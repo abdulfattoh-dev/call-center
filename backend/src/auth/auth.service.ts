@@ -30,7 +30,10 @@ export class AuthService {
     if (!user) throw new UnauthorizedException('Invalid credentials');
     const ok = await bcrypt.compare(params.password, user.passwordHash);
     if (!ok) throw new UnauthorizedException('Invalid credentials');
-    const accessToken = await this.jwtService.signAsync({ sub: user.id, role: user.role, email: user.email });
+    
+    const payload = { sub: user.id, role: user.role, email: user.email };
+    const accessToken = await this.jwtService.signAsync(payload);
+    
     return { 
       accessToken, 
       user: {
